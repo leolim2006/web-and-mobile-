@@ -1,0 +1,56 @@
+@model BookingCreateViewModel
+@{
+    ViewData["Title"] = "New Booking";
+    var facilities = (List<Facility>)ViewBag.Facilities;
+    var users = (List<AppUser>)ViewBag.Users;
+}
+<h2>New Booking</h2>
+<div class="card p-4" style="max-width:600px;">
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+        <div class="mb-3">
+            <label asp-for="FacilityId" class="form-label"></label>
+            <select asp-for="FacilityId" class="form-select">
+                @foreach (var f in facilities)
+                {
+                    <option value="@f.Id">@f.Name (@f.Category, @f.Location)</option>
+                }
+            </select>
+            <span asp-validation-for="FacilityId" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="UserId" class="form-label"></label>
+            <select asp-for="UserId" class="form-select">
+                @foreach (var u in users)
+                {
+                    <option value="@u.Id">@u.Name (@u.StudentId, @u.Role)</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="BookingDate" class="form-label"></label>
+            <input asp-for="BookingDate" class="form-control" type="date" />
+            <span asp-validation-for="BookingDate" class="text-danger"></span>
+        </div>
+        <div class="row">
+            <div class="col mb-3">
+                <label asp-for="StartTime" class="form-label"></label>
+                <input asp-for="StartTime" class="form-control" type="time" />
+                <span asp-validation-for="StartTime" class="text-danger"></span>
+            </div>
+            <div class="col mb-3">
+                <label asp-for="EndTime" class="form-label"></label>
+                <input asp-for="EndTime" class="form-control" type="time" />
+                <span asp-validation-for="EndTime" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Purpose" class="form-label"></label>
+            <input asp-for="Purpose" class="form-control" />
+            <span asp-validation-for="Purpose" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Booking</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancel</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

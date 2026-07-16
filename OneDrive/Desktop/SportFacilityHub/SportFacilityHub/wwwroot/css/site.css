@@ -1,0 +1,77 @@
+/* Light/dark theme via CSS custom properties, toggled instantly by
+   site.js without a page reload - the web equivalent of the desktop app's
+   ThemeToggle widget + theme.py. Preference persists in a cookie. */
+
+:root[data-theme="light"] {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-contrast: #ffffff;
+    --navbar-bg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #334155;
+    --primary: #3b82f6;
+    --primary-contrast: #ffffff;
+    --navbar-bg: #1e293b;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.app-navbar {
+    background-color: var(--navbar-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar-brand, .nav-link, .navbar-text {
+    color: var(--text) !important;
+}
+
+.card, .table, .modal-content {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.form-control, .form-select {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--surface);
+    color: var(--text);
+}
+
+.badge-status-Pending { background-color: #f59e0b; }
+.badge-status-Approved { background-color: #16a34a; }
+.badge-status-Cancelled { background-color: #6b7280; }
+.badge-status-Completed { background-color: #2563eb; }
+
+.badge-condition-Good { background-color: #16a34a; }
+.badge-condition-Fair { background-color: #f59e0b; }
+.badge-condition-Under-Maintenance { background-color: #dc2626; }
+.badge-condition-Out-of-Service { background-color: #6b7280; }
+
+.facility-card img, .profile-pic {
+    object-fit: cover;
+}
+
+#webcamVideo, #webcamCanvas {
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: #000;
+}
